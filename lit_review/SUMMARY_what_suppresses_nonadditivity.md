@@ -1,18 +1,13 @@
 # Что гасит неаддитивность: обзор литературы и новизна линии
 
 Папка собрана под одну конкретную линию работы — **какие факторы гасят попарные
-причинные связи между каналами**: эксперименты из `architecture_ablation_experiments/`,
-сводка в [`../../mechanism_depth_summary/SUMMARY_mechanism_depth_profile.md`](../../mechanism_depth_summary/SUMMARY_mechanism_depth_profile.md),
-и раздел 3 (dropout) из [`../../dropout_vs_antidropout_experiments/SUMMARY_antidropout.md`](../../dropout_vs_antidropout_experiments/SUMMARY_antidropout.md).
-Графики — `../../presentation/images/`: `mechanism_depth_profile.png` (результат 1),
-`width_profile.png` (результат 2), `dropout_profile.png` (результат 3).
+причинные связи между каналами**: эксперименты и сводка в [`../mechanism_depth_summary/SUMMARY_mechanism_depth_profile.md`](../mechanism_depth_summary/SUMMARY_mechanism_depth_profile.md).
+Графики — `../../mechanism_depth_summary/images/`: [`mechanism_depth_profile.png`](../mechanism_depth_summary/images/mechanism_depth_profile.png) (результат 1),
+[`width_profile.png`](../mechanism_depth_summary/images/width_profile.png) (результат 2), [`dropout_profile.png`](../mechanism_depth_summary/images/dropout_profile.png) (результат 3).
 
 Линия «как неаддитивность *создавать*» (анти-дропаут-лосс, стимулирование) разобрана
-отдельно в `../README.md` и `../../synergy_experiments/NOVELTY_AND_FINDINGS.md` — здесь
-она не дублируется; из неё сюда попала только одна работа (Zhang et al., ICLR 2021),
+отдельно; из неё сюда попала только одна работа (Zhang et al., ICLR 2021),
 потому что она же является главным предшественником по dropout.
-
-PDF в git не попадают (`*.pdf` в `.gitignore`), этот файл — попадает.
 
 ## Три результата, для которых ищутся предшественники
 
@@ -49,10 +44,6 @@ PDF в git не попадают (`*.pdf` в `.gitignore`), этот файл �
 | Yavuz Ö. T. et al. | Are Causal Neuron Circuits Unique and Transferable? (arXiv:2611.13885) | 2026 | **та же формула**, что у нас: `I(i,j) = Δ({i,j}) − Δ({i}) − Δ({j})` с zero-ablation; получена почти идеальная аддитивность: R² = 0.99 [0.99, 1.00], наклон 1.00, **ноль взаимодействующих пар** | одновременно независимое подтверждение мотивации («в больших обученных сетях связей почти нет») и конкурент по новизне самой формулы. Объект — нейроны языковой модели, не каналы CNN; вопрос «что именно гасит» не ставится, факторы не варьируются |
 | Aghilar, Roccotelli, Fidanza, Anelli, Stramaglia, Di Noia | The Representational Limit of Scalar Interactions: An Interventional Decomposition (arXiv:2606.19410) | 2026 | доказано, что знаковые попарные скаляры смешивают uniqueness/redundancy/synergy и теряют эффекты третьего порядка; предложен Stochastic Hi-Fi (интервенционная U/R/S-декомпозиция без переобучения) | **готовая критика нашей меры** `Syn(A,B)`, её нужно снять в тексте. В разделе 1 знак не используется вовсе (метрика — доля неаддитивных пар, `|S| > tau`), и в этой части критика не применима; для разделов, где знак нужен, Stochastic Hi-Fi — честная альтернатива и возможное направление |
 | Meyes, Lu, de Puiseau, Meisen | Ablation Studies in Artificial Neural Networks (arXiv:1901.08644) | 2019 | систематическая абляция отдельных и парных юнитов; наблюдалось, что эффект парной абляции превышает сумму одиночных | ранний прецедент самого явления, но без статистического критерия, поправки на множественность, порога размера эффекта и без вариации архитектурных факторов |
-
-PDF всех работ лежат в этой папке, кроме одной: Liu et al., *Entropy* 2026 — MDPI и PMC
-отдают 403 автоматическому запросу, скачивать нужно вручную по
-[doi:10.3390/e28010050](https://doi.org/10.3390/e28010050).
 
 ## Как формулируется новизна этой линии
 
